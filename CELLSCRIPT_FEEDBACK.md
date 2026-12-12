@@ -47,10 +47,40 @@ packed hashing and short Script reads before changing lowering. This
 comparison cannot attribute a version regression without another compiler
 pin.
 
+## UC-04 · Deployment identity across compiler revisions
+
+[The research replay](research/admission/README.md) recompiles the same
+action with `c4a998a8`. Its 13,040-byte ELF differs from the 13,128-byte
+public one. The checked source digest and six EffectFacts reads agree.
+Both builds cover 19 runtime obligations. Two signed trials used separate
+deployments and signatures. Never bind a transaction to a newly generated
+artifact until the exact executable identity matches its deployed code.
+A revision change that produces smaller code can still require a new
+script identity. No verdict change was observed in these local trials.
+
+## UC-05 · External-only ProtocolBundle boundary
+
+The [admission ledger](research/admission/evidence.json) shows that a
+legacy-only creation commits and replays in CKB-VM. Both modes decline
+a ProtocolBundle with zero artifacts. A new record in the same transaction
+allows a native artifact to be checked while the old program stays external.
+Expose that distinction to callers. A wallet needs a separate external
+validation path for a pure legacy transaction and for the external part
+of a mixed transaction. A placeholder artifact would misstate coverage.
+
+## UC-06 · P3 · Dependency warning
+
+The [node crate](node/Cargo.lock) resolves generic-array 0.14.9.
+Building the pinned public compiler with CLI support through
+`./scripts/replay-signed.sh` reports deprecated `GenericArray::as_slice`
+in `src/cli/commands.rs:1402`. The affected digest comparison is outside
+the on-chain program. Check the digest binding when updating its borrowed
+slice usage. Keep the compiler pin unchanged for baseline reproduction.
+
 ## Boundaries
 
 The upstream tests, real CKB-VM pairs and local creation-and-spend controls
 cover script execution. The compiler report records no live-chain proof.
 A deployment identity change still needs wallet and indexer support.
-Independent admission, node and compiler-version experiments have separate
-evidence requirements.
+[Signed node evidence](docs/SIGNED.md) and independent admission refer
+to the exact transactions in the two local archives.

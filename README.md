@@ -12,6 +12,13 @@ and exit code. Existing Unique Cells remain immutable. Using the new
 program changes the deployment identity. Production use requires separate
 review and authorization.
 
+Two [signed local node trials](docs/SIGNED.md) each committed an original,
+a CellScript and a mixed creation and rejected ten controls. A separate
+[Recipe and ProtocolBundle study](research/admission/README.md) at
+`c4a998a8` rebuilds the native and mixed transactions byte for byte in
+Developer and Architect modes. An external-only creation still runs on CKB
+and falls outside both assurance modes.
+
 ## Maintainer Invitation
 
 We invite the original authors and maintainers to contribute, claim this
@@ -46,11 +53,12 @@ environment. The scripts check both pinned source revisions, build with
 locked dependencies, validate strict metadata and independent artifact
 evidence, replay CKB-VM fixtures and run the original tests. Builds and
 generated evidence stay under `target/`. Fresh dependency checkouts live
-under `.deps/`.
+under `.deps/`. The signed verifier uses `node/target/`.
 
 ```sh
 rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy
 ./scripts/check.sh
+./scripts/replay-signed.sh
 CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0 cargo clippy --locked --all-targets -- -D warnings
 ```
 

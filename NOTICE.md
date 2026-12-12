@@ -16,8 +16,16 @@
   and [generator example](https://github.com/utxostack/unique-cell/blob/beabe978910be29e89930e2ab75f43bd8daf47de/generator-example/src/index.ts)
   identify Data1 and output zero. Testnet has a different deployment.
   No live network access is required to inspect those records.
+* The local signing, receipt replay and admission utilities adapt the MIT
+  [iCKB research harness](https://github.com/CellScript-Labs/cellscript-ickb/tree/0e3752b427ab0ba7dfaaf666e76940922efb5813)
+  by the same 2026 CellScript Grand Translation Programme contributors.
+  Retain the [MIT notice](LICENSE) when distributing derivatives.
+  The [node pin](node/ckb.rev), [research compiler](research/admission/compiler.rev)
+  and [Rust SDK pin](research/admission/sdk.rev) identify additional source
+  checkouts. They remain separately licensed upstream. Signed receipts
+  describe disposable local trials.
 
-For maintenance, preserve both revision files, the complete history,
+For maintenance, preserve the revision files, the complete history,
 the deployment identity checks and the raw evidence before changing a
 pin. Run the existing matrix on both sides of any revision change and
 review each changed verdict, identity, verifier result and cost. Record

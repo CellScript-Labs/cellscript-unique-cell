@@ -19,3 +19,10 @@ checkout() {
 mkdir -p .deps
 checkout .deps/cellscript https://github.com/CellScript-Labs/CellScript.git "$(cat compiler.rev)"
 checkout .deps/upstream https://github.com/utxostack/unique-cell.git "$(cat upstream.rev)"
+for option in "$@"; do
+  case "$option" in
+    --node) checkout .deps/ckb https://github.com/nervosnetwork/ckb.git "$(cat node/ckb.rev)" ;;
+    --sdk) checkout .deps/ckb-sdk-rust https://github.com/nervosnetwork/ckb-sdk-rust.git "$(cat research/admission/sdk.rev)" ;;
+    *) echo "Unknown option $option" >&2; exit 1 ;;
+  esac
+done

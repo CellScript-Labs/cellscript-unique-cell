@@ -103,6 +103,8 @@ a locally verified creation. Reusing its ID on the new Type rejects with
 Both attempted spends fail the old Type with 4. Its immutable record
 cannot be moved. A new deployment needs new records and explicit client
 indexing policy. This test assesses script execution without chain inclusion.
+[The signed trials](SIGNED.md) separately check the consumption rule and
+wallet signature on a local node in both directions.
 
 ## Compiler evidence
 
