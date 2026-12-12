@@ -1,0 +1,53 @@
+{
+  "creation": {
+    "group": {
+      "exit": 0,
+      "group_cycles": 41995,
+      "script_hash": "3a39bd31ed68876883642575c79504402afdc392b1e1b467b376df9bcf3ad5c8",
+      "stack_bytes": 2144,
+      "touched_bytes": 573440
+    },
+    "transaction_cycles": 44102,
+    "tx_sha256": "09f1894272f3de40a5ee30d2debdfb896c6d2acc3f9ecad79415bfe0df214476"
+  },
+  "spends": [
+    {
+      "id": "reuse",
+      "new_output": {
+        "exit": 6,
+        "group_cycles": 16636,
+        "script_hash": "7c4367ee57d19cb6c28bbdc8f6f9eda5a0186a24cdfa1fb1b7d014bc21557bf8",
+        "stack_bytes": 3488,
+        "touched_bytes": 24576
+      },
+      "old_input": {
+        "exit": 4,
+        "group_cycles": 21801,
+        "script_hash": "3a39bd31ed68876883642575c79504402afdc392b1e1b467b376df9bcf3ad5c8",
+        "stack_bytes": 2144,
+        "touched_bytes": 573440
+      },
+      "tx_sha256": "0410b17bb3e93ba5bd59a9a37e9a7d3a25d5b0f380175e009ee0517e612b1387",
+      "whole_accepted": false
+    },
+    {
+      "id": "recompute",
+      "new_output": {
+        "exit": 0,
+        "group_cycles": 19474,
+        "script_hash": "fda85d050c6fdb110fc71e95650287f05aaeb4648fb2562930620a28296fd891",
+        "stack_bytes": 3488,
+        "touched_bytes": 24576
+      },
+      "old_input": {
+        "exit": 4,
+        "group_cycles": 21801,
+        "script_hash": "3a39bd31ed68876883642575c79504402afdc392b1e1b467b376df9bcf3ad5c8",
+        "stack_bytes": 2144,
+        "touched_bytes": 573440
+      },
+      "tx_sha256": "e35e533c1b76a8ae3a331d032c7c955494d7a1dfcb894f466e40fd3efb634060",
+      "whole_accepted": false
+    }
+  ]
+}

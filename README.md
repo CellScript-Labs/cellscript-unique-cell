@@ -1,0 +1,62 @@
+# Unique Cell in CellScript
+
+This independent [Grand Translation](NOTICE.md) project implements the
+[Unique Type](src/unique.cell) from [utxostack/unique-cell](https://github.com/utxostack/unique-cell).
+The reference is [beabe978](https://github.com/utxostack/unique-cell/tree/beabe978910be29e89930e2ab75f43bd8daf47de)
+by CELL Studio and contributors Dylan Duan and Tom Wang. Upstream code is
+[MIT licensed](licenses/unique-cell-MIT.txt). New work uses [MIT](LICENSE).
+
+**Research status.** All four unchanged upstream tests pass with each ELF.
+In the local CKB-VM comparison, all 54 primary cases agree on acceptance
+and exit code. Existing Unique Cells remain immutable. Using the new
+program changes the deployment identity. Production use requires separate
+review and authorization.
+
+## Maintainer Invitation
+
+We invite the original authors and maintainers to contribute, claim this
+implementation, or take over its long-term maintenance. We can arrange
+maintainer access, hand over responsibility and, with both parties' agreement,
+transfer this repository and its complete history to your preferred GitHub
+organisation. We are happy to continue supporting the project through
+CellScript compiler and developer tooling improvements. Until agreed, this
+independent research has no implied upstream endorsement or affiliation.
+
+## What the Type enforces
+
+The [parameterless action](src/unique.cell) accepts exactly one output of
+the current Type and forbids any input of that Type. The 20-byte Script
+argument is the prefix of the CKB hash of the first serialized CellInput
+followed by the absolute output index encoded as a little-endian `u64`.
+Cell data can contain arbitrary bytes. The action reads no witness and
+requires no entry envelope. The spending Lock still controls authorization.
+Off-chain token metadata conventions and first-record selection stay
+outside this Type.
+
+[Mixed transactions](docs/legacy.json) illustrate the migration boundary.
+A legacy Data1 output and a new Data2 output can be created together.
+Trying to spend a verified old output into a new one always encounters the
+old Type's rejection, even when the new ID is correct. Indexers and clients
+must deliberately recognize the new deployment.
+
+## Run the comparison
+
+On Linux, install Git, Bash, GNU coreutils, tar and a Rust host build
+environment. The scripts check both pinned source revisions, build with
+locked dependencies, validate strict metadata and independent artifact
+evidence, replay CKB-VM fixtures and run the original tests. Builds and
+generated evidence stay under `target/`. Fresh dependency checkouts live
+under `.deps/`.
+
+```sh
+rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy
+./scripts/check.sh
+CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0 cargo clippy --locked --all-targets -- -D warnings
+```
+
+See the [method and results](docs/VERIFICATION.md), [fixture evidence](docs/results.json),
+[compiler inventory](docs/compiler.json), [optimization controls](docs/controls.json)
+and [CellScript feedback](CELLSCRIPT_FEEDBACK.md). The [source pins and attribution](NOTICE.md)
+identify the exact inputs for a maintainer handover. The checked-in
+snapshots are reviewed expectations. The runners write new measurements
+separately and fail when an expectation changes.

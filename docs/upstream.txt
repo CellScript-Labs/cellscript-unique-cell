@@ -1,0 +1,4 @@
+test tests::test_create_unique_cell_success ... ok
+test tests::test_input_unique_cell_forbidden_error ... ok
+test tests::test_output_unique_cell_count_error ... ok
+test tests::test_unique_type_id_error ... ok

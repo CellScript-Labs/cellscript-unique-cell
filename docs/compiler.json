@@ -1,0 +1,95 @@
+{
+  "checker": {
+    "binding": "verified",
+    "chain_evidence": "not-provided",
+    "ckb_vm_evidence": "not-executed",
+    "lowering_record": "verified",
+    "structural": "verified",
+    "typed_semantics": "verified",
+    "version": "0.33.0-alpha.2"
+  },
+  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "covered_runtime_features": [
+    "ckb-input-since",
+    "ckb-script-ref-read",
+    "ckb-serialized-script-read",
+    "ckb-source-cell-fields",
+    "ckb-source-input-out-point",
+    "ckb-source-view",
+    "source-group-output:GroupOutput#0",
+    "cell-source-count:SourceView#0",
+    "current-script-hash:CurrentScript#0",
+    "source-output:Output#0",
+    "cell-type-presence:SourceView#0",
+    "source-input:Input#0",
+    "input-since-at:SourceView#0",
+    "input-out-point-tx-hash-read:SourceView#0",
+    "input-out-point-index:SourceView#0",
+    "cell-type-script-size:SourceView#0",
+    "cell-type-hash-read:SourceView#0",
+    "cell-type-script-byte:SourceView#0",
+    "source-group-input:GroupInput#0"
+  ],
+  "effects": {
+    "context_reads": [
+      {
+        "access": "script",
+        "source": {
+          "kind": "current-script"
+        }
+      },
+      {
+        "access": "cardinality",
+        "source": {
+          "kind": "group-input"
+        }
+      },
+      {
+        "access": "cardinality",
+        "source": {
+          "kind": "group-output"
+        }
+      },
+      {
+        "access": "out-point",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "since",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "type-script",
+        "source": {
+          "kind": "output"
+        }
+      }
+    ],
+    "lifecycle_ops": [],
+    "process_ops": []
+  },
+  "elf_bytes": 13128,
+  "elf_sha256": "1fb8083d4008f797aaedaa35d480fa0fa192ea6101a6097891cff9abeabd731c",
+  "proof_plan_sha256": "5b5deea00b355f6c5747e7a97ccd05eab19552df96ebcf9383723ef3124fe76f",
+  "proof_records": 19,
+  "reference": {
+    "elf_bytes": 29528,
+    "elf_sha256": "c196688793c80c25dc4988b9e88678cbc1902c7acffb5b93a1899dd4a69965c3",
+    "recipe": {
+      "data_hash": "0x2c8c11c985da60b0a330c61a85507416d6382c130ba67f0c47ab071e00aec628",
+      "index": 0,
+      "name": "unique-type",
+      "occupied_capacity": 2958900000000,
+      "tx_hash": "0x67524c01c0cb5492e499c7c7e406f2f9d823e162d6b0cf432eacde0c9808c2ad",
+      "type_id": null
+    }
+  },
+  "semantic_equivalence_claimed": false,
+  "source_sha256": "65a1411b710045f38681facb81d45d72bcf753504e223e19bad1d3272b6b685e",
+  "strict_issues": 0,
+  "upstream": "beabe978910be29e89930e2ab75f43bd8daf47de"
+}
