@@ -1,5 +1,10 @@
 # CellScript feedback register
 
+## Script argument cost on 0.40
+
+At [522454a41](research/argument-cost/compiler.rev), the output search already proves Type presence. Passing the same output coordinate to `present_type_args_equal` removes the redundant check. All 54 exits match, including the original Data1 program. Fixed-identity VM pairs confirm the savings. Keep `type_args_equal` for unproven presence.
+[Measurements and signed replays](research/argument-cost/) supersede the cost result below for this specific rewrite.
+
 ## Authoring v16 · Measured cost regression
 
 54 paired VM cases retained every exit code. Total group cycles changed by 2.99%. The largest observed stack changed from 2448 to 2576 bytes. See the [pinned comparison and reproduction](research/authoring-v16/README.md). Keep the checked failure order while reducing decoder overhead before making any zero-cost claim.

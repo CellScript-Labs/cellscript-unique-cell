@@ -1,0 +1,39 @@
+--- a/tests/pair.rs
++++ b/tests/pair.rs
+@@ -182,0 +183,6 @@
++        if self.hash_type == ScriptHashType::Type {
++            // Identical synthetic dependency, including capacity, in two isolated contexts.
++            assert!(self.bytes.len() <= 16_384);
++            let marker = packed::Script::new_builder().code_hash([0x89; 32].pack()).build();
++            return cell(&lock, Some(marker), 16_384);
++        }
+@@ -315,0 +322,8 @@
++    result["tx_sha256"] = json!(sha(tx.data().as_slice()));
++    if program.hash_type == ScriptHashType::Type {
++        let inputs: Vec<_> = tx.input_pts_iter().map(|point| {
++            let (input, data) = ctx.get_cell(&point).unwrap();
++            (hex::encode(input.as_slice()), hex::encode(data))
++        }).collect();
++        result["packed"] = json!([hex::encode(tx.data().as_slice()), inputs]);
++    }
+@@ -411,0 +426,7 @@
++    let fixed = |program: &Program| Program {
++        bytes: program.bytes.clone(),
++        outpoint: program.outpoint.clone(),
++        hash_type: ScriptHashType::Type,
++    };
++    let (left, right) = (fixed(&old), fixed(&new));
++    assert_eq!(left.code_cell(), right.code_cell());
+@@ -418 +439,11 @@
+-        rows.push(json!({"case":name,"fixture":first,"before":a,"after":b}));
++        let (reference, original) = execute(&case, exit, &upstream, &upstream, &new);
++        assert_eq!(reference, first, "{name}");
++        let (l, mut x) = execute(&case, exit, &left, &upstream, &left);
++        let (r, mut y) = execute(&case, exit, &right, &upstream, &right);
++        assert_eq!(l, r, "{name}");
++        assert_eq!(l, first, "{name}");
++        assert_eq!(x["script_hash"], y["script_hash"]);
++        let packed = |result: &mut Value| result.as_object_mut().unwrap().remove("packed").unwrap();
++        assert_eq!(packed(&mut x), packed(&mut y), "{name}");
++        rows.push(json!({"case":name,"fixture":first,"before":a,"after":b,
++            "upstream":original,"fixed_before":x,"fixed_after":y}));

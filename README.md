@@ -1,5 +1,7 @@
 # Unique Cell in CellScript
 
+[20-byte argument checks](research/argument-cost/) saved 4 to 10 cycles per case and 16 stack bytes across 54 matched VM runs. Two local deployments verified the changed program identity.
+
 **[Wallet signatures and producer results](research/role-wallet/)** · Across four local deployments the SDKs checked 32 signed cases, including 26 valid wallet signatures on transactions refused by the Type scripts.
 
 **[0.40 deployment replay](research/current/)** · Each assurance mode rebuilt 2 signed transactions exactly. The ELF shrank by 72 bytes.
