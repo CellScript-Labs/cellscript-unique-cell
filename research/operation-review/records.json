@@ -1,0 +1,15 @@
+[
+  {
+    "entry": "src_unique.cell-verify",
+    "sha256": "5e8d13e21385aa68673b72e54a84f889fff07868a358de0d98533be46839bb56",
+    "bytes": 13256,
+    "artifact": "cd009b59dbbb8a0eaa7617e8e351c3a8ce33b99f1cfdb6f44062126b1619f38f",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 19,
+    "plan": "a5b256b75e4cf8a023ff4e62933e75951bd021845ae66a475721bac38ef9d873",
+    "sites": [],
+    "passed": 10,
+    "skipped": 2
+  }
+]
