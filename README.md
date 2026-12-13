@@ -1,5 +1,7 @@
 # Unique Cell in CellScript
 
+**[Wallet signatures and producer results](research/role-wallet/)** · Across four local deployments the SDKs checked 32 signed cases, including 26 valid wallet signatures on transactions refused by the Type scripts.
+
 **[0.40 deployment replay](research/current/)** · Each assurance mode rebuilt 2 signed transactions exactly. The ELF shrank by 72 bytes.
 
 This independent [Grand Translation](NOTICE.md) project implements the

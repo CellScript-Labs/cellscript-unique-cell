@@ -138,3 +138,20 @@ contained the reader added that sibling to the source inventory. The
 ELF was identical but the producer handle differed from a clean replay.
 Use separate input directories for independently reviewed programs.
 Keep the exact handle check when replaying the same deployment.
+
+## Ordinary wallet scope in a producer and reader transaction
+
+**High for signing clients.** At [34bb03f4a](research/role-wallet/compiler.rev)
+change the extra notice header, counter or length in the [paired replay](research/role-wallet/).
+The transaction hash remains stable. A client that compares only this
+hash overlooks the changed authorization. The generated SDKs in both
+modes reconstruct the changed digest. Each of the re-signed transactions
+still fails the relevant Type rule. Keep wallet coverage, role analysis
+and actual Type execution separate in user-facing diagnostics.
+
+**Remaining cost for integrators.** The harness exports the packed
+transaction, previous output and data separately for each signature.
+The client must authenticate that resolution. The original producer can
+establish the creation identifier, while the output data remains
+unconstrained. A report that treats the external wallet as unknown still
+requires explicit signature verification.

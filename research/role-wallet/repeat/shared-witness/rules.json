@@ -1,0 +1,66 @@
+[
+  {
+    "name": "notice",
+    "role": {
+      "artifact": "accept",
+      "claim": "observed"
+    },
+    "requirement": {
+      "kind": "produced",
+      "closed_role": "notice",
+      "reader_handle_hash": "b3d201182dd8e08463b3f0c26bf3a403b73751c0286e62f049cf3e76fea4aaa5",
+      "producer_handle_hash": "42b907ca05670c80f1025931817633f498b6a6130f2fcfb30b8ea46983148824",
+      "index": 0,
+      "data": "0x0100000000000000"
+    }
+  },
+  {
+    "name": "alias",
+    "role": {
+      "artifact": "accept",
+      "claim": "observed"
+    },
+    "requirement": {
+      "kind": "alias",
+      "other": {
+        "artifact": "notice",
+        "claim": "published"
+      }
+    }
+  },
+  {
+    "name": "header",
+    "role": {
+      "artifact": "notice",
+      "claim": "tag"
+    },
+    "requirement": {
+      "kind": "witness-read",
+      "index": 1,
+      "field": "raw",
+      "expect": {
+        "kind": "bytes",
+        "offset": 0,
+        "bytes": "0x4e545331",
+        "exact_size": 8
+      }
+    }
+  },
+  {
+    "name": "counter",
+    "role": {
+      "artifact": "accept",
+      "claim": "sequence"
+    },
+    "requirement": {
+      "kind": "witness-read",
+      "index": 1,
+      "field": "raw",
+      "expect": {
+        "kind": "bytes",
+        "offset": 3,
+        "bytes": "0x3101000000"
+      }
+    }
+  }
+]
