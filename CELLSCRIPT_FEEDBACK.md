@@ -104,3 +104,13 @@ analysis and exact producer checks at b76a5fbaa. The Type bindings pass and
 the external standard Lock retains an unknown advisory status. Keep the
 Lock's execution and signature checks separate. This fixture leaves
 general checked external producer adapters open for #109 and #133.
+
+### Scope of an external creation result (#109, #133)
+
+At [d99d9bfed](https://github.com/CellScript-Labs/CellScript/commit/d99d9bfeda030d0f5b574ef11cf58e073ea034e7),
+the [creation experiment](research/derived-id/README.md) checks a concrete
+20-byte identifier and the hash read by a separate Type. An ungrounded typed
+result returns RC305. The external groups retain RC302. A separately signed
+data edit passed both VM and node dry run, confirming that the identifier
+does not attest to payload content. Keep read scope and producer identity
+explicit in any downstream Recipe.

@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: MIT
+module experiment::identity_reader;
+
+pub action accept() -> u64 {
+    if ckb::cell_count(source::output(0)) < 2 { return 11; }
+    let item = source::output(0);
+    if !ckb::cell_has_type(item) { return 12; }
+    let me = source::output(1);
+    if ckb::cell_type_hash(me) != ckb::current_script_hash() { return 14; }
+    let producer = Hash::from_bytes(ckb::cell_type_args32(me));
+    if ckb::cell_type_hash(item) != producer { return 13; }
+    return 0;
+}

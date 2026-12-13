@@ -1,0 +1,34 @@
+[
+  {
+    "name": "creation",
+    "role": {
+      "artifact": "accept",
+      "claim": "observed"
+    },
+    "requirement": {
+      "kind": "derived-type-id",
+      "producer": {
+        "network": {
+          "chain_id": "ckb_integration_test",
+          "genesis_hash": "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5"
+        },
+        "artifact_hash": "2c8c11c985da60b0a330c61a85507416d6382c130ba67f0c47ab071e00aec628",
+        "script": {
+          "args": "0x9c0b8f83f60a0150e2a7af3b2d87c9d640bf89cf",
+          "code_hash": "0x2c8c11c985da60b0a330c61a85507416d6382c130ba67f0c47ab071e00aec628",
+          "hash_type": "data1"
+        },
+        "code_cell_dep": {
+          "dep_type": "code",
+          "out_point": {
+            "index": 0,
+            "tx_hash": "0x0ce4853dcaf49f950e86a41e5d7a40cc28f544cba8525263212d3b225d76ebcb"
+          }
+        }
+      },
+      "reader_handle_hash": "681215060e6bcbd88faf19020d6b77bf27aeb2252f01193ae6f1cec0add2fc6f",
+      "index": 0,
+      "reader_index": 1
+    }
+  }
+]
