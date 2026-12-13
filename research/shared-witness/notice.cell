@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: MIT
+module example::publish;
+error NoticeError {
+    Framing = 21,
+    Header = 22,
+}
+pub resource Notice has store, create { sequence: u64, }
+
+pub action publish() -> Notice {
+    let extra = source::input(1);
+    require witness::count() == 2 && witness::size(extra) == 8 else NoticeError::Framing;
+    require witness::u32_le(extra, 0) == 0x3153544e else NoticeError::Header;
+    create Notice { sequence: 1, }
+}

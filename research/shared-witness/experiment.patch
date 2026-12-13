@@ -1,0 +1,108 @@
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -24 +24 @@
+-// Each signed transaction has one secp input in its group and no extra witnesses.
++// Each signed transaction has one secp input in its group and one signed extra witness.
+@@ -27 +27 @@
+-    ensure!(rpc.inputs.len() == 1 && rpc.witnesses.len() == 1 && index == 0);
++    ensure!(rpc.inputs.len() == 1 && rpc.witnesses.len() == 2 && index == 0);
+@@ -32,0 +33,3 @@
++    let extra = packed.witnesses().get(1).context("notice witness")?.raw_data();
++    preimage.extend((extra.len() as u64).to_le_bytes());
++    preimage.extend(extra);
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -17 +17 @@
+-    ensure!(packed.raw().inputs().len() == packed.witnesses().len());
++    ensure!(packed.raw().inputs().len() == 1 && packed.witnesses().len() == 2 && index == 0);
+@@ -25,0 +26,4 @@
++    for w in packed.witnesses().into_iter().skip(packed.raw().inputs().len()) {
++        data.extend_from_slice(&(w.raw_data().len() as u64).to_le_bytes());
++        data.extend_from_slice(&w.raw_data());
++    }
+--- a/research/producer/producer.rs
++++ b/research/producer/producer.rs
+@@ -7 +7,3 @@
+-    let file = dir.join(format!("{name}.cell"));
++    let source_dir = dir.join(name);
++    fs::create_dir_all(&source_dir)?;
++    let file = source_dir.join(format!("{name}.cell"));
+@@ -52 +54 @@
+-        vec!["0x".into()],
++        vec!["0x".into(), hex0x(b"NTS1\x01\0\0\0")],
+@@ -58 +60 @@
+-    for name in ["absent", "domain", "stale", "duplicate", "substitute"] {
++    for name in ["absent", "domain", "stale", "duplicate", "substitute", "header", "sequence", "length"] {
+@@ -60,0 +63,3 @@
++            "header" => bad["witnesses"][1] = json!(hex0x(b"XTS1\x01\0\0\0")),
++            "sequence" => bad["witnesses"][1] = json!(hex0x(b"NTS1\x02\0\0\0")),
++            "length" => bad["witnesses"][1] = json!(hex0x(b"NTS1\x01\0\0\0\0")),
+@@ -74,0 +80,3 @@
++            "header" => (0, 0, 22),
++            "sequence" => (1, 1, 17),
++            "length" => (0, 0, 21),
+@@ -104,0 +113,2 @@
++         "extra":ckb_hash_hex(b"NTS1\x01\0\0\0"),
++         "schema":ckb_hash_hex(b"notice:4-byte-header|u32-le-counter"),
+--- a/research/producer/result_replay.rs
++++ b/research/producer/result_replay.rs
+@@ -28,0 +29,3 @@
++    ensure!(tx.witnesses().get(1).context("extra")?.raw_data().as_ref() == b"NTS1\x01\0\0\0");
++    ensure!(record["physical"]["schema"] == ckb_hash_hex(b"notice:4-byte-header|u32-le-counter"));
++    ensure!(record["physical"]["extra"] == ckb_hash_hex(b"NTS1\x01\0\0\0"));
+@@ -32 +35,2 @@
+-        [("absent", 1, 12), ("domain", 1, 13), ("stale", 0, 3), ("duplicate", 1, 11), ("substitute", 0, 13)]
++        [("absent", 1, 12), ("domain", 1, 13), ("stale", 0, 3), ("duplicate", 1, 11), ("substitute", 0, 13),
++         ("header", 0, 22), ("sequence", 1, 17), ("length", 0, 21)]
+@@ -40,0 +45,9 @@
++        if matches!(name, "header" | "sequence" | "length") {
++            ensure!(bad.data().raw().as_slice() == tx.data().raw().as_slice());
++            let other = bad.output(1 - slot).unwrap().type_().to_opt().context("other Type")?;
++            let check = measure_group(&vm, &bad, &other, ScriptGroupType::Type, LIMIT);
++            ensure!(matches!(check.observation, CycleObservation::Measured { exit_code: 0, .. }));
++            let mut stale = case.clone();
++            stale["tx"]["witnesses"][0] = signed["tx"]["witnesses"][0].clone();
++            ensure!(verify_signature(&stale, 0, deploy, 2).is_err());
++        }
+--- a/research/producer/project.mjs
++++ b/research/producer/project.mjs
+@@ -19 +19,3 @@
+-assert.equal(Object.keys(rejections).length,5);
++assert.equal(tx.witnesses.length,2);
++assert.equal(tx.witnesses[1],"0x4e54533101000000");
++assert.equal(Object.keys(rejections).length,8);
+@@ -52,0 +55,4 @@
++const extra={raw:{bytes:tx.witnesses[1],schema_hash:p.schema,commitment:p.extra}};
++const witness=(artifact,name,ownership="shared-read")=>({
++  artifact,name,ownership,index:1,field:"raw",abi:p.schema,value_commitment:p.extra,signing_domain:"notice-extra-v1"
++});
+@@ -54 +60 @@
+- transaction:{version:Number(tx.version),inputs,outputs,witnesses:[{lock:p.lock,lock_bytes:p.lock_bytes}],cell_deps,
++ transaction:{version:Number(tx.version),inputs,outputs,witnesses:[{lock:p.lock,lock_bytes:p.lock_bytes},extra],cell_deps,
+@@ -55,0 +62 @@
++ witnesses:[witness("notice","pack","exclusive-write"),witness("notice","tag"),witness("accept","sequence")],
+@@ -68,0 +76,4 @@
++const view=(name,artifact,claim,expect)=>({name,role:{artifact,claim},
++  requirement:{kind:"witness-read",index:1,field:"raw",expect}});
++rules.push(view("header","notice","tag",{kind:"bytes",offset:0,bytes:"0x4e545331",exact_size:8}),
++           view("counter","accept","sequence",{kind:"bytes",offset:3,bytes:"0x3101000000"}));
+@@ -75,0 +87,19 @@
++for(const [label,code,alter] of [
++  ["version","RC213",r=>r[3].requirement.expect.bytes="0x3201000000"],
++  ["counter","RC213",r=>r[3].requirement.expect.bytes="0x3102000000"],
++  ["header","RC213",r=>r[2].requirement.expect.bytes="0x58545331"],
++  ["size","RC213",r=>r[2].requirement.expect.exact_size=9],
++  ["writer","RC212",r=>r[2].role.claim="pack"],
++  ["slot","RC212",r=>r[3].requirement.index=0],
++  ["different-deployment","RC208",r=>r[0].requirement.producer_handle_hash="0".repeat(64)],
++  ["exclusive","RC202",r=>r[1].requirement.kind="separate"]
++]) {
++  const changed=structuredClone(rules);
++  alter(changed);
++  write(label+".json",changed);
++  run([...check,"--role-rules",label+".json","--output",label+"-analysis.json"],false);
++  const result=read(label+"-analysis.json");
++  assert.equal(result.verdict,"conflict");
++  assert.deepEqual(result.conflicts.map(x=>x.code),[code],label);
++  assert.deepEqual(result.unknown.map(x=>x.code),["RC302"]);
++}

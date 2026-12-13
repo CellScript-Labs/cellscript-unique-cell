@@ -122,3 +122,19 @@ the same source closure as the signed artifact. A lock for the earlier
 source failed with E2610. Regenerating the dependency-free locks once
 and verifying the resulting ELF and metadata in both modes allows
 reproduction without changing the earlier evidence.
+
+## UC-07 · P2 · Separate byte views of a raw witness
+
+Before [634ccd92f](https://github.com/CellScript-Labs/CellScript/commit/634ccd92f20178a37a05d2b22cc010f98f549ef3)
+the whole-slot commitment could not express two different required byte
+ranges. The [shared witness](research/shared-witness) now checks the
+overlap without conferring signer or writer authority. Run its replay
+to observe RC213 for an incompatible version at byte three and RC212
+when a writer is substituted for a reader. Eight signed refusals and
+nine application conflicts remain separate evidence.
+
+During development, compiling the publisher in a directory that also
+contained the reader added that sibling to the source inventory. The
+ELF was identical but the producer handle differed from a clean replay.
+Use separate input directories for independently reviewed programs.
+Keep the exact handle check when replaying the same deployment.

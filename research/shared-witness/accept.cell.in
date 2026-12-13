@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+module example::reader;
+pub resource Notice has store, create { sequence: u64, }
+
+pub action accept() -> u64 {
+    if ckb::cell_count(source::output(0)) != 2 { return 11; }
+    let item = source::output(0);
+    if !ckb::cell_has_type(item) { return 12; }
+    let expected: [u8; 32] = @PRODUCER@;
+    let producer = Hash::from_bytes(expected);
+    if ckb::cell_type_hash(item) != producer { return 13; }
+    if ckb::cell_type_hash(source::output(1)) != ckb::current_script_hash() { return 14; }
+    if ckb::cell_data_size(item) != 8 { return 15; }
+    if ckb::cell_data_u64_le(item, 0) != 1 { return 16; }
+    let extra = source::input(1);
+    if witness::byte(extra, 3) != 49 || witness::u32_le(extra, 4) != 1 { return 17; }
+    return 0;
+}
