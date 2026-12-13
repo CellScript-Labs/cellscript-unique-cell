@@ -1,0 +1,3 @@
+module example::publish;
+pub resource Notice has store, create { sequence: u64, }
+pub action publish() -> Notice { create Notice { sequence: 1, } }

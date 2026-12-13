@@ -1,0 +1,14 @@
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -243,0 +244,2 @@
++mod producer;
++
+@@ -250,0 +253,3 @@
++    if std::env::args().nth(1).as_deref() == Some("--producer") {
++        return producer::run(repo, binary, dir, version.trim(), pin);
++    }
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -275,0 +276,2 @@
++
++include!("result_replay.rs");

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "notice",
+    "role": {
+      "artifact": "accept",
+      "claim": "observed"
+    },
+    "requirement": {
+      "kind": "produced",
+      "closed_role": "notice",
+      "reader_handle_hash": "45b17701170f6006969c7788868de3d25b8b9b648715f5d515bb1f525f63f7e7",
+      "producer_handle_hash": "994f5b018e8d50e51c64cad857cd5b6eef323589f8f2d4f5d2cde22bf270424c",
+      "index": 0,
+      "data": "0x0100000000000000"
+    }
+  },
+  {
+    "name": "alias",
+    "role": {
+      "artifact": "accept",
+      "claim": "observed"
+    },
+    "requirement": {
+      "kind": "alias",
+      "other": {
+        "artifact": "notice",
+        "claim": "published"
+      }
+    }
+  }
+]

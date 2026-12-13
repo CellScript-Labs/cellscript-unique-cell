@@ -96,3 +96,11 @@ Run [the signed comparison](research/current/) against the previous admission st
 ## Fixed-width follow-up
 
 The [fixed-width replay](research/authoring-v16/fixed/README.md) matches per-case VM costs on this entry. The general helper still needs separate cost work. The pinned authoring v16 results above remain available for comparison.
+
+## Independent Type groups and exact output results
+
+The [signed notice fixture](research/producer/README.md) exercises role
+analysis and exact producer checks at b76a5fbaa. The Type bindings pass and
+the external standard Lock retains an unknown advisory status. Keep the
+Lock's execution and signature checks separate. This fixture leaves
+general checked external producer adapters open for #109 and #133.
