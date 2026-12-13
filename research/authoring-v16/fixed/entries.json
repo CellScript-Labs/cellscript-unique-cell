@@ -1,0 +1,255 @@
+[
+  {
+    "path": "src/unique.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_unique.cell-verify",
+    "before": {
+      "sha": "58dce610a57da9e8137f90ca5a0a3347e5f9f0cd382e4dc982bd309e5b9c499f",
+      "bytes": 12968,
+      "facts": "3c3991598a4b7e7798b5644bd76f850bd6c4a0c6221294d4de762d078848adc2",
+      "plan": "8709102563825bc611e9fbaabd305158cdd3229633cb177288e97542228c720a",
+      "plans": 19,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "verify",
+          2032
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_blake2b_compress",
+          32
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__ckb_cell_count",
+          64
+        ],
+        [
+          "__ckb_cell_has_type",
+          64
+        ],
+        [
+          "__ckb_cell_type_hash",
+          64
+        ],
+        [
+          "__ckb_cell_type_size",
+          32
+        ],
+        [
+          "__ckb_cell_type_u8",
+          0
+        ],
+        [
+          "__ckb_current_script_hash",
+          16
+        ],
+        [
+          "__ckb_hash_blake2b",
+          336
+        ],
+        [
+          "__ckb_hash_blake2b_var",
+          384
+        ],
+        [
+          "__ckb_input_out_point_index",
+          64
+        ],
+        [
+          "__ckb_input_out_point_tx_hash",
+          80
+        ],
+        [
+          "__ckb_input_since_at",
+          32
+        ],
+        [
+          "__ckb_source_group_input",
+          0
+        ],
+        [
+          "__ckb_source_group_output",
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    },
+    "after": {
+      "bytes": 12968,
+      "checked": true,
+      "facts": "3c3991598a4b7e7798b5644bd76f850bd6c4a0c6221294d4de762d078848adc2",
+      "frames": [
+        [
+          "verify",
+          2032,
+          27
+        ],
+        [
+          "__cellscript_abort",
+          0,
+          0
+        ],
+        [
+          "__cellscript_blake2b_compress",
+          32,
+          0
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0,
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0,
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0,
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0,
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0,
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0,
+          0
+        ],
+        [
+          "__ckb_cell_count",
+          64,
+          0
+        ],
+        [
+          "__ckb_cell_has_type",
+          64,
+          0
+        ],
+        [
+          "__ckb_cell_type_hash",
+          64,
+          0
+        ],
+        [
+          "__ckb_cell_type_size",
+          32,
+          0
+        ],
+        [
+          "__ckb_cell_type_u8",
+          0,
+          0
+        ],
+        [
+          "__ckb_current_script_hash",
+          16,
+          0
+        ],
+        [
+          "__ckb_hash_blake2b",
+          336,
+          0
+        ],
+        [
+          "__ckb_hash_blake2b_var",
+          384,
+          0
+        ],
+        [
+          "__ckb_input_out_point_index",
+          64,
+          0
+        ],
+        [
+          "__ckb_input_out_point_tx_hash",
+          80,
+          0
+        ],
+        [
+          "__ckb_input_since_at",
+          32,
+          0
+        ],
+        [
+          "__ckb_source_group_input",
+          0,
+          0
+        ],
+        [
+          "__ckb_source_group_output",
+          0,
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0,
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0,
+          0
+        ],
+        [
+          "_cellscript_entry",
+          0,
+          0
+        ]
+      ],
+      "plan": "b68925e5631c0e7cbf35d72ffe3558f4675a96fa91295a6cfa7cc57dfa57eded",
+      "plans": 19,
+      "sha": "6d3f5443bcb7531f0ef5ba3c5775f4d5b97dedc08e4531e87f0eabb13adff4b8",
+      "strict": 0
+    }
+  }
+]

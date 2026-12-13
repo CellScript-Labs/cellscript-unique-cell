@@ -92,3 +92,7 @@ to the exact transactions in the two local archives.
 ## 0.40 deployment identity · High for deployed clients · b52e7e278
 
 Run [the signed comparison](research/current/) against the previous admission study. Rebuilding the same source changes the identity of 1 program. Keep the old dependencies available to spend existing Cells. A fresh deployment needs its own builders and signatures. Each assurance mode rebuilt 2 signed transactions exactly. The ELF shrank by 72 bytes. The measured effects, proof counts and admission outcomes agree. No in-place migration is claimed.
+
+## Fixed-width follow-up
+
+The [fixed-width replay](research/authoring-v16/fixed/README.md) matches per-case VM costs on this entry. The general helper still needs separate cost work. The pinned authoring v16 results above remain available for comparison.
