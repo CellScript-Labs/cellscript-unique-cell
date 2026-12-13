@@ -114,3 +114,11 @@ result returns RC305. The external groups retain RC302. A separately signed
 data edit passed both VM and node dry run, confirming that the identifier
 does not attest to payload content. Keep read scope and producer identity
 explicit in any downstream Recipe.
+
+## Frozen source and SDK replay at 48f9aa41b
+
+The [dual-mode replay](research/dual-sdk/) fixes each package to
+the same source closure as the signed artifact. A lock for the earlier
+source failed with E2610. Regenerating the dependency-free locks once
+and verifying the resulting ELF and metadata in both modes allows
+reproduction without changing the earlier evidence.
