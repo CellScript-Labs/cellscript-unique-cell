@@ -1,5 +1,9 @@
 # CellScript feedback register
 
+## Authoring v16 · Measured cost regression
+
+54 paired VM cases retained every exit code. Total group cycles changed by 2.99%. The largest observed stack changed from 2448 to 2576 bytes. See the [pinned comparison and reproduction](research/authoring-v16/README.md). Keep the checked failure order while reducing decoder overhead before making any zero-cost claim.
+
 Compiler [1f465296](https://github.com/CellScript-Labs/CellScript/tree/1f465296582894c0269e890a6fd05c8f9fc1e1b8).
 Run `./scripts/check.sh` and inspect the [controls](docs/controls.json),
 [primary rows](docs/results.json) and [harness](tests/support/controls.rs).

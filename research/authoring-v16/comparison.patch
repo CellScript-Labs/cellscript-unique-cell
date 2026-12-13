@@ -1,0 +1,24 @@
+--- a/tests/pair.rs
++++ b/tests/pair.rs
+@@ -241 +241 @@
+-        "stack_bytes":vm.observed_stack_bytes, "touched_bytes":vm.touched_guest_page_bytes,
++        "instructions":vm.instructions.values().sum::<u64>(),"stack_bytes":vm.observed_stack_bytes, "touched_bytes":vm.touched_guest_page_bytes,
+@@ -403,0 +404,18 @@
++}
++
++#[test]
++fn authoring_pair() {
++    let get = |name| Program::new(fs::read(std::env::var(name).unwrap()).unwrap().into(), false);
++    let old = get("OLD_ARTIFACT");
++    let new = get("NEW_ARTIFACT");
++    let upstream = Program::new(fs::read("target/reference/unique-type").unwrap().into(), true);
++    let mut rows = vec![];
++    for (name, case, exit) in cases() {
++        let (first, a) = execute(&case, exit, &old, &upstream, &old);
++        let (other, b) = execute(&case, exit, &new, &upstream, &new);
++        assert_eq!(first, other, "{name}");
++        assert_eq!(a["exit"], b["exit"]);
++        rows.push(json!({"case":name,"fixture":first,"before":a,"after":b}));
++    }
++    assert_eq!(rows.len(), 54);
++    fs::write("target/authoring.json", serde_json::to_string_pretty(&rows).unwrap() + "\n").unwrap();
