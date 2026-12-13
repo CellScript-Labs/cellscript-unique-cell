@@ -1,0 +1,15 @@
+{
+  "programs": [
+    {
+      "name": "entry",
+      "previous_bytes": 13040,
+      "current_bytes": 12968,
+      "delta": -72,
+      "same_elf": false,
+      "proof_records": 19
+    }
+  ],
+  "transactions": 3,
+  "admitted_per_mode": 2,
+  "outside_admission": 1
+}

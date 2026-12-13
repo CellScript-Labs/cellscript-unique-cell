@@ -84,3 +84,7 @@ cover script execution. The compiler report records no live-chain proof.
 A deployment identity change still needs wallet and indexer support.
 [Signed node evidence](docs/SIGNED.md) and independent admission refer
 to the exact transactions in the two local archives.
+
+## 0.40 deployment identity · High for deployed clients · b52e7e278
+
+Run [the signed comparison](research/current/) against the previous admission study. Rebuilding the same source changes the identity of 1 program. Keep the old dependencies available to spend existing Cells. A fresh deployment needs its own builders and signatures. Each assurance mode rebuilt 2 signed transactions exactly. The ELF shrank by 72 bytes. The measured effects, proof counts and admission outcomes agree. No in-place migration is claimed.

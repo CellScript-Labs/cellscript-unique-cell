@@ -1,5 +1,7 @@
 # Unique Cell in CellScript
 
+**[0.40 deployment replay](research/current/)** · Each assurance mode rebuilt 2 signed transactions exactly. The ELF shrank by 72 bytes.
+
 This independent [Grand Translation](NOTICE.md) project implements the
 [Unique Type](src/unique.cell) from [utxostack/unique-cell](https://github.com/utxostack/unique-cell).
 The reference is [beabe978](https://github.com/utxostack/unique-cell/tree/beabe978910be29e89930e2ab75f43bd8daf47de)
