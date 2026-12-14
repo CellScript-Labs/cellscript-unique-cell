@@ -1,0 +1,40 @@
+{
+  "cycles": 8829,
+  "data_hash": "0x0e2fd0b4b207d6b7f02484736ff19672746233ec3cb603908f96f8a1283a1c41",
+  "loads": [
+    {
+      "bytes": "0x727ee076d210642ecf4f950c96915ca6a34b2208e4064e173a4e4974410f64ab",
+      "index": 0,
+      "kind": "type-hash",
+      "offset": 0,
+      "pc": 68404,
+      "remaining": 32,
+      "requested": 32
+    },
+    {
+      "bytes": "0xb6d6204f057a32aebd70c92015682f228dc20410d21dda2a5d65462a9ef585d4",
+      "index": 1,
+      "kind": "type-hash",
+      "offset": 0,
+      "pc": 67736,
+      "remaining": 32,
+      "requested": 32
+    },
+    {
+      "bytes": "0x0100000000000000",
+      "index": 0,
+      "kind": "data",
+      "offset": 0,
+      "pc": 67972,
+      "remaining": 8,
+      "requested": 16
+    }
+  ],
+  "packed_hash": "0xec1a9f131d6810c71f44197bae3a0b26800a9bb41fe205bf484085dd8f1dafc2",
+  "producer": "0x727ee076d210642ecf4f950c96915ca6a34b2208e4064e173a4e4974410f64ab",
+  "reader": "0xb6d6204f057a32aebd70c92015682f228dc20410d21dda2a5d65462a9ef585d4",
+  "reader_sha256": "1fed162e34c689f661dce8254c92ca12851013912cae1cb5af331d7398dcdf3c",
+  "reader_type": "0x35000000100000003000000031000000de6aed8883b89a042c31508336256825d4126c580eaa336b2f4c5667b54808e30400000000",
+  "schema": "unique-cell-result-reads-v1",
+  "transaction": "0xa98c870e170a3f07696e60d37a9f57fb0c82c9c71575c0c2f9d0eaedb7d552b2"
+}

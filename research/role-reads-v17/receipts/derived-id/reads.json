@@ -1,0 +1,49 @@
+{
+  "cycles": 7951,
+  "data_hash": "0x0e2fd0b4b207d6b7f02484736ff19672746233ec3cb603908f96f8a1283a1c41",
+  "loads": [
+    {
+      "bytes": "0x8b20c612abbec09c9708b989eedd5fa4a91c919fa0151faa4454907f340aee64",
+      "index": 0,
+      "kind": "type-hash",
+      "offset": 0,
+      "pc": 67448,
+      "remaining": 32,
+      "requested": 32
+    },
+    {
+      "bytes": "0x328b27c9338951b74dc5d14fc61deb9b27d35fcdba929a82f82e317b5da1acae",
+      "index": 1,
+      "kind": "type-hash",
+      "offset": 0,
+      "pc": 66496,
+      "remaining": 32,
+      "requested": 32
+    },
+    {
+      "bytes": "0x55000000100000003000000031000000fc97431bbbfb6c1450691928d17eb690c826422ebdb0bffc187fab361204c70b04200000008b20c612abbec09c9708b989eedd5fa4a91c919fa0151faa4454907f340aee64",
+      "index": 1,
+      "kind": "type",
+      "offset": 0,
+      "pc": 66720,
+      "remaining": 85,
+      "requested": 128
+    },
+    {
+      "bytes": "0x8b20c612abbec09c9708b989eedd5fa4a91c919fa0151faa4454907f340aee64",
+      "index": 0,
+      "kind": "type-hash",
+      "offset": 0,
+      "pc": 66496,
+      "remaining": 32,
+      "requested": 32
+    }
+  ],
+  "packed_hash": "0xc312a850795d483df69f5b5b0c45af91a158549d0b348a6c7f7542ecae30abff",
+  "producer": "0x8b20c612abbec09c9708b989eedd5fa4a91c919fa0151faa4454907f340aee64",
+  "reader": "0x328b27c9338951b74dc5d14fc61deb9b27d35fcdba929a82f82e317b5da1acae",
+  "reader_sha256": "9dccdf5bd84d74c883807a95e5fbf273240bc31609d02047560559484cfc150a",
+  "reader_type": "0x55000000100000003000000031000000fc97431bbbfb6c1450691928d17eb690c826422ebdb0bffc187fab361204c70b04200000008b20c612abbec09c9708b989eedd5fa4a91c919fa0151faa4454907f340aee64",
+  "schema": "unique-cell-result-reads-v1",
+  "transaction": "0xa55b96d935696e6187810d648afb6a00ce524a3f3a55d5c4ec0cb6902ca42409"
+}
