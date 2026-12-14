@@ -28,9 +28,10 @@ fn optimization_controls() {
 "#,
     );
     let rebuilt = replace_section(
-        "    if ckb::cell_type_size(cell)",
-        "}\n\npublic action",
-        r#"    let args: [u8; 20] = [
+        "    return present_type_args_equal(",
+        "}\n\npub action",
+        r#"    let cell = source::output(index);
+    let args: [u8; 20] = [
         id[0], id[1], id[2], id[3], id[4], id[5], id[6], id[7], id[8], id[9],
         id[10], id[11], id[12], id[13], id[14], id[15], id[16], id[17], id[18], id[19],
     ];
@@ -46,6 +47,7 @@ fn optimization_controls() {
         fs::create_dir_all(&dir).unwrap();
         let path = dir.join("unique.cell");
         fs::write(&path, src).unwrap();
+        fs::copy("src/checked.cell", dir.join("checked.cell")).unwrap();
         let mut options = CompilerDiagnostics::default();
         if label == "no-inline" {
             options = options.without(OptimizationPass::Inlining);

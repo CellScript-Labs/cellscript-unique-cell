@@ -4,7 +4,7 @@ This experiment reconstructs the exact [signed transaction archive](signed.json)
 at one frozen research revision. It tests Developer and Architect assurance
 on an ordinary wallet signature shared with an external CKB Lock.
 [The evidence](evidence.json) records both results and the actual Recipe
-roles. The [public baseline](../../compiler.rev) remains independently
+roles. The [historical source revision](translation.rev) remains independently
 reproducible.
 
 ## Reproduce
@@ -23,10 +23,10 @@ repository root.
 [Preparation](prepare.sh) extracts the exact Git objects under
 `target/admission-deps` and rejects drift in prior extracts.
 The [wrapper](replay.sh) builds the public reference, reconstructs
-[the package](package/Cell.toml) with the original [source](../../src/unique.cell)
+[the package](package/Cell.toml) with the original [source revision](translation.rev)
 and [frozen lock](package/Cell.lock), then compiles and verifies the two
 artifacts and replays the signed chain. Full generated manifests, SDKs,
-metadata and maps stay in `target/admission-review`. The wrapper compares
+metadata and maps stay in the directory printed by the script. The wrapper compares
 its portable results with the checked-in ledger. Public CI needs only the
 published baseline. No compiler or SDK checkout is modified.
 

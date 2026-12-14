@@ -18,7 +18,7 @@ git cat-file -e "$baseline^{commit}" || { echo 'Use a full Git clone.' >&2; exit
 mkdir "$work/project"
 git archive "$baseline" | tar -xf - -C "$work/project"
 cd "$work/project"
-ln -s "$root/.deps" .deps
+"$root/scripts/study-deps.sh" "$root"
 mkdir -p "$root/.deps"
 lab=research/admission
 node "$current/compare.mjs" "$lab" "$current" | tee "$work/comparison.json"

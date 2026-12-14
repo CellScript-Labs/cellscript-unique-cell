@@ -15,7 +15,7 @@ git -C "$repo" archive "$base" | tar -xf - -C "$stage"
 cd "$stage"
 git apply --unidiff-zero --whitespace=error-all driver.patch
 git apply --unidiff-zero --whitespace=error-all "$lab/measure.patch"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 test "$(git -C .deps/cellscript rev-parse HEAD)" = "$(cat compiler.rev)"
 test -z "$(git -C .deps/cellscript status --porcelain)"
 mkdir -p target manual/src checked/src

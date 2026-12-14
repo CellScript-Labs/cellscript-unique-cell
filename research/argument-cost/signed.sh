@@ -14,7 +14,7 @@ trap 'rm -rf -- "$stage"' EXIT
 source_rev=$(git -C "$repo" show "$(cat "$lab/driver.rev"):research/authoring-v16/signed/source.rev")
 git -C "$repo" archive "$source_rev" | tar -xf - -C "$stage"
 cd "$stage"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 test "$(git -C .deps/cellscript rev-parse HEAD)" = "$(cat compiler.rev)"
 test -z "$(git -C .deps/cellscript status --porcelain)"
 mkdir -p target/program/src

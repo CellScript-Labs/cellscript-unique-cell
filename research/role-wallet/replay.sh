@@ -21,7 +21,7 @@ trap 'rm -r -- "$work"' EXIT
 git clone -q --shared --no-checkout "$repo" "$work/tree"
 cd "$work/tree"
 git checkout -q --detach "$(cat "$lab/driver.rev")"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 for item in ckb:node/ckb.rev cellscript:compiler.rev upstream:upstream.rev; do
     test "$(git -C ".deps/${item%:*}" rev-parse HEAD)" = "$(cat "${item#*:}")"
 done

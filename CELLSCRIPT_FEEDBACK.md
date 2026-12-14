@@ -1,5 +1,9 @@
 # CellScript feedback register
 
+## Default build on 0.40 · 2026-12-14
+
+The [Unique Type](src/unique.cell) passes a proven output coordinate to the exact 20-byte comparator. All 54 paired exits match. The translated ELF is 12,952 bytes and its peak observed stack is 2,432 bytes. The [signed trial](docs/SIGNED.md) reproduced original, translated and mixed creations plus ten rejection controls. The [compiler pin](compiler.rev) also supplies the byte access library. The check script compares the vendored module with the compiler source. Earlier studies below refer to their recorded revisions.
+
 ## Script argument cost on 0.40
 
 At [522454a41](research/argument-cost/compiler.rev), the output search already proves Type presence. Passing the same output coordinate to `present_type_args_equal` removes the redundant check. All 54 exits match, including the original Data1 program. Fixed-identity VM pairs confirm the savings. Keep `type_args_equal` for unproven presence.

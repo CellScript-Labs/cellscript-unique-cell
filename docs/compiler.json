@@ -8,7 +8,7 @@
     "typed_semantics": "verified",
     "version": "0.33.0-alpha.2"
   },
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "3a591203b1dd66e632439035bbca6881fe8bfe58",
   "covered_runtime_features": [
     "ckb-input-since",
     "ckb-script-ref-read",
@@ -18,16 +18,16 @@
     "ckb-source-view",
     "source-group-output:GroupOutput#0",
     "cell-source-count:SourceView#0",
-    "current-script-hash:CurrentScript#0",
-    "source-output:Output#0",
-    "cell-type-presence:SourceView#0",
+    "current-script-hash:CurrentScript#n/a",
+    "source-output:Output#$i",
+    "cell-type-presence:SourceView#$i",
     "source-input:Input#0",
     "input-since-at:SourceView#0",
     "input-out-point-tx-hash-read:SourceView#0",
     "input-out-point-index:SourceView#0",
-    "cell-type-script-size:SourceView#0",
-    "cell-type-hash-read:SourceView#0",
-    "cell-type-script-byte:SourceView#0",
+    "cell-type-script-size:SourceView#$i",
+    "cell-type-hash-read:SourceView#$i",
+    "cell-type-script-byte:SourceView#$i",
     "source-group-input:GroupInput#0"
   ],
   "effects": {
@@ -72,9 +72,9 @@
     "lifecycle_ops": [],
     "process_ops": []
   },
-  "elf_bytes": 13128,
-  "elf_sha256": "1fb8083d4008f797aaedaa35d480fa0fa192ea6101a6097891cff9abeabd731c",
-  "proof_plan_sha256": "5b5deea00b355f6c5747e7a97ccd05eab19552df96ebcf9383723ef3124fe76f",
+  "elf_bytes": 12952,
+  "elf_sha256": "13c5f99dae990310426436e0cf9924e7f58ce1c6ff75e6b1f38277c4a0296e9a",
+  "proof_plan_sha256": "8408d1cb75f633e59213583fccbcc3ed4c2a74c952250cc36337e3990d37f541",
   "proof_records": 19,
   "reference": {
     "elf_bytes": 29528,
@@ -89,7 +89,7 @@
     }
   },
   "semantic_equivalence_claimed": false,
-  "source_sha256": "65a1411b710045f38681facb81d45d72bcf753504e223e19bad1d3272b6b685e",
+  "source_sha256": "8c3f0909ca09a5aac475cf44e6724fbdd6eb20b08908e0627597ef403810d131",
   "strict_issues": 0,
   "upstream": "beabe978910be29e89930e2ab75f43bd8daf47de"
 }

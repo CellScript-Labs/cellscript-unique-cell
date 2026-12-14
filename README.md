@@ -1,5 +1,7 @@
 # Unique Cell in CellScript
 
+**Default build at 3a591203** · The [Unique Type](src/unique.cell) passes a proven output coordinate to the exact 20-byte comparator. All 54 paired exits match. The translated ELF is 12,952 bytes and its peak observed stack is 2,432 bytes. The [signed trial](docs/SIGNED.md) reproduced original, translated and mixed creations plus ten rejection controls.
+
 [20-byte argument checks](research/argument-cost/) saved 4 to 10 cycles per case and 16 stack bytes across 54 matched VM runs. Two local deployments verified the changed program identity.
 
 **[Wallet signatures and producer results](research/role-wallet/)** · Across four local deployments the SDKs checked 32 signed cases, including 26 valid wallet signatures on transactions refused by the Type scripts.

@@ -10,7 +10,7 @@ trap 'rm -rf "$stage"' EXIT
 git -C "$repo" archive "$(cat "$lab/source.rev")" | tar -x -C "$stage"
 cd "$stage"
 git apply --unidiff-zero --whitespace=error-all "$lab/comparison.patch"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 mkdir -p target/artifacts
 reference=${REFERENCE_DIR:-"$repo/target/reference"}
 if [[ -d "$reference" ]]; then ln -s "$reference" target/reference; fi

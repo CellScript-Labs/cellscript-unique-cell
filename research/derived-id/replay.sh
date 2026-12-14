@@ -17,7 +17,7 @@ git -C "$repo" archive "$(cat "$lab/source.rev")" | tar -x -C "$stage"
 cd "$stage"
 git apply --unidiff-zero --whitespace=error-all "$lab/../producer/hooks.patch"
 cp "$lab"/{producer.rs,result_replay.rs,accept.cell} node/src/
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-"$repo/target/identity-build"}
 RUN_DIR=$(mktemp -d "$repo/target/identity.XXXXXXXX")
 export RUN_DIR

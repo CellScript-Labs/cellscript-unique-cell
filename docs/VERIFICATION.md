@@ -24,14 +24,9 @@ scan. Short-circuiting skips a Type hash read when no Type exists.
 The first input's raw since, previous transaction hash, previous output
 index and the global output index pack to 8 + 32 + 4 + 8 bytes. The
 program takes the first 20 bytes of the 32-byte hash personalized with
-`ckb-default-hash`. Canonical Molecule Script encoding places arguments at
-byte 53. Checking the complete script length before reading them enforces
-the exact argument length. No cell content format or witness is imposed.
+`ckb-default-hash`. The shared [checked byte helper](../src/checked.cell) checks the complete argument length and compares the first 20 digest bytes at the selected absolute output. No cell content format or witness is imposed.
 
-The contract has 52 lines, 42 excluding blank lines and full-line comments.
-The upstream entry, errors and startup modules have 109 lines, 87 by the
-same filter. They carry different runtime and error plumbing. These counts
-help identify the maintenance scope of each implementation.
+The protocol entry has 36 nonblank lines excluding full-line comments. The checked byte library is counted separately from the application.
 
 ## Execution evidence
 
@@ -76,18 +71,18 @@ transaction sizes and rejects duplicated fixtures.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rust Data1 | 1,069,478 | 1,524,283 | 2,593,761 | 29,528 | 2,144 | 573,440 |
 | Rust Data2 | 1,068,957 | 1,523,222 | 2,592,179 | 29,528 | 2,144 | 573,440 |
-| CellScript Data2 | 591,345 | 658,935 | 1,250,280 | 13,128 | 3,488 | 24,576 |
+| CellScript Data2 | 590,407 | 656,273 | 1,246,680 | 12,952 | 2,432 | 24,576 |
 
 All arms produce 14 acceptances and 40 rejections, with equal exits on all
-54 inputs. The total primary cycles fall 51.80% against deployed Data1 and
-51.77% against the Data2 control. The 20 individual byte flips and the
+54 inputs. The total primary cycles fall 51.94% against deployed Data1 and
+51.91% against the Data2 control. The 20 individual byte flips and the
 large-index cases make this a deliberately uneven test distribution.
-Accepted whole-script cycle sums are 1,191,080, 1,190,484 and 712,392
+Accepted whole-script cycle sums are 1,191,080, 1,190,484 and 711,454
 respectively. Rejected whole-script totals are unavailable and recorded
 as null. Stack is maximum observed stack-pointer displacement. Touched
 bytes count guest pages, including loaded program and runtime accesses.
 Neither metric represents host RSS or a universal bound. Peak stack grows
-1,344 bytes. Occupied code capacity falls from 29,589 to 13,189 CKB.
+288 bytes. Occupied code capacity falls from 29,589 to 13,013 CKB.
 
 ## Existing cells and coexistence
 
@@ -125,13 +120,13 @@ measurement digest. Individual rows are generated under `target/controls/`.
 
 | Data2 variant | Cycles | Index 256 | ELF bytes | Stack bytes |
 | --- | ---: | ---: | ---: | ---: |
-| Selected | 1,250,280 | 171,282 | 13,128 | 3,488 |
-| Count outputs before scanning | 1,631,288 | 312,727 | 13,176 | 3,504 |
-| Reconstruct and hash expected Script | 1,672,230 | 178,674 | 14,664 | 4,576 |
-| Disable inlining | 1,251,513 | 171,304 | 13,160 | 4,672 |
+| Selected | 1,246,680 | 171,215 | 12,952 | 2,432 |
+| Count outputs before scanning | 1,627,688 | 312,660 | 13,000 | 2,448 |
+| Reconstruct and hash expected Script | 1,669,206 | 178,617 | 14,504 | 2,496 |
+| Disable inlining | 1,260,569 | 171,548 | 13,256 | 2,384 |
 
 Counting all outputs independently is redundant after group cardinality
-is known. Stopping on the unique match saves 23.36% across this sample.
-Inlining the private helper saves 32 ELF bytes and 1,184 stack bytes.
+is known. Stopping on the unique match saves 23.41% across this sample.
+The inlining control changes both program size and observed stack use.
 The alternative Script construction also passes the controls but requires
 a second hash. These data measure residual abstraction costs in this source.

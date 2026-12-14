@@ -34,8 +34,8 @@ overwrite the reviewed archive.
 ## What ran
 
 Both trials used CKB 0.207.0 at [f7fa443](https://github.com/nervosnetwork/ckb/tree/f7fa4436737756f97a24e254f22c13a36316ecea)
-with local binary SHA-256
-`1324c336361f7293914cccd691ce9fe249a122b49a02800d82607a49c6f9644b`.
+with separate local executables. The current binary SHA-256 is
+`4920513cd602d55393c860a20502a1b20b472a8d5b81d06f63579933585c21bb`.
 The runner checks the version and short revision and records the actual
 binary hash. Local builds may have different binary hashes. The pinned
 integration genesis supplies the real secp Lock and its dependency group.
@@ -86,14 +86,14 @@ at [the research compiler](../research/admission/compiler.rev).
 
 | Trial | Creation | Wallet Lock | Data1 Type | Data2 Type | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Public | Original | 1,691,716 | 42,864 | — | 1,734,580 |
-| Public | CellScript | 1,701,958 | — | 20,067 | 1,722,025 |
-| Public | Mixed | 1,692,695 | 42,864 | 21,980 | 1,757,539 |
+| Public | Original | 1,709,511 | 42,864 | — | 1,752,375 |
+| Public | CellScript | 1,714,498 | — | 20,000 | 1,734,498 |
+| Public | Mixed | 1,704,580 | 42,864 | 21,913 | 1,769,357 |
 | Research | Original | 1,688,859 | 42,864 | — | 1,731,723 |
 | Research | CellScript | 1,712,766 | — | 20,046 | 1,732,812 |
 | Research | Mixed | 1,701,943 | 42,864 | 21,959 | 1,766,766 |
 
-The research build saves 21 Type cycles on both observed placements.
+The current Type uses 46 fewer cycles on each placement than the historical admission study.
 Each mixed transaction requires the Data2 script to scan one extra
 typed output. Different wallet signatures and funding outpoints make
 the whole transaction costs unsuitable for isolating compiler changes.
