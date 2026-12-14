@@ -1,5 +1,7 @@
 # Unique Cell in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 1 entry and 19 proof records in each admission mode. Both modes passed 10 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **Default build at 3a591203** · The [Unique Type](src/unique.cell) passes a proven output coordinate to the exact 20-byte comparator. All 54 paired exits match. The translated ELF is 12,952 bytes and its peak observed stack is 2,432 bytes. The [signed trial](docs/SIGNED.md) reproduced original, translated and mixed creations plus ten rejection controls.
 
 [20-byte argument checks](research/argument-cost/) saved 4 to 10 cycles per case and 16 stack bytes across 54 matched VM runs. Two local deployments verified the changed program identity.
