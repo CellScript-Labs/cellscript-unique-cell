@@ -1,0 +1,29 @@
+--- a/node/Cargo.toml
++++ b/node/Cargo.toml
+@@ -20,4 +20,6 @@
+ [dev-dependencies]
+ ckb-testtool = "=1.1.1"
++ckb-vm = "=0.24.14"
++sha2 = "=0.10.9"
+ serde = { version = "1", features = ["derive"] }
+ hex = "0.4"
+--- a/node/Cargo.lock
++++ b/node/Cargo.lock
+@@ -3093,15 +3093,17 @@
+ [[package]]
+ name = "unique-signed-replay"
+ version = "0.1.0"
+ dependencies = [
+  "anyhow",
+  "cellscript-tools",
+  "ckb-jsonrpc-types",
+  "ckb-testtool",
+  "ckb-types",
++ "ckb-vm",
+  "getrandom 0.3.4",
+  "hex",
+  "secp256k1",
+  "serde",
+  "serde_json",
++ "sha2",
+ ]
