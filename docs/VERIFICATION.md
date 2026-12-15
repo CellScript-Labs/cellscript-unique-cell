@@ -71,18 +71,18 @@ transaction sizes and rejects duplicated fixtures.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rust Data1 | 1,069,478 | 1,524,283 | 2,593,761 | 29,528 | 2,144 | 573,440 |
 | Rust Data2 | 1,068,957 | 1,523,222 | 2,592,179 | 29,528 | 2,144 | 573,440 |
-| CellScript Data2 | 590,407 | 656,273 | 1,246,680 | 12,952 | 2,432 | 24,576 |
+| CellScript Data2 | 565,425 | 590,848 | 1,156,273 | 12,648 | 2,432 | 20,480 |
 
 All arms produce 14 acceptances and 40 rejections, with equal exits on all
-54 inputs. The total primary cycles fall 51.94% against deployed Data1 and
-51.91% against the Data2 control. The 20 individual byte flips and the
+54 inputs. The total primary cycles fall 55.42% against deployed Data1 and
+55.39% against the Data2 control. The 20 individual byte flips and the
 large-index cases make this a deliberately uneven test distribution.
-Accepted whole-script cycle sums are 1,191,080, 1,190,484 and 711,454
+Accepted whole-script cycle sums are 1,191,080, 1,190,484 and 686,472
 respectively. Rejected whole-script totals are unavailable and recorded
 as null. Stack is maximum observed stack-pointer displacement. Touched
 bytes count guest pages, including loaded program and runtime accesses.
 Neither metric represents host RSS or a universal bound. Peak stack grows
-288 bytes. Occupied code capacity falls from 29,589 to 13,013 CKB.
+288 bytes. Occupied code capacity falls from 29,589 to 12,709 CKB.
 
 ## Existing cells and coexistence
 
@@ -105,7 +105,7 @@ wallet signature on a local node in both directions.
 
 [The compiler report](compiler.json) freezes the source, ELF, ProofPlan and
 effects. The [build path](../src/lib.rs) denies unsupported executable
-surfaces. All 19 runtime obligations are covered and strict checks report
+surfaces. All 23 runtime obligations are covered and strict checks report
 zero issues. The independent checker verifies artifact binding, structure,
 lowering records and typed semantics. Its own report excludes VM execution,
 chain evidence and semantic equivalence. Those checks do not establish
@@ -120,13 +120,13 @@ measurement digest. Individual rows are generated under `target/controls/`.
 
 | Data2 variant | Cycles | Index 256 | ELF bytes | Stack bytes |
 | --- | ---: | ---: | ---: | ---: |
-| Selected | 1,246,680 | 171,215 | 12,952 | 2,432 |
-| Count outputs before scanning | 1,627,688 | 312,660 | 13,000 | 2,448 |
-| Reconstruct and hash expected Script | 1,669,206 | 178,617 | 14,504 | 2,496 |
-| Disable inlining | 1,260,569 | 171,548 | 13,256 | 2,384 |
+| Selected | 1,156,273 | 170,907 | 12,648 | 2,432 |
+| Count outputs before scanning | 1,537,251 | 312,351 | 12,696 | 2,448 |
+| Reconstruct and hash expected Script | 1,629,896 | 176,908 | 14,392 | 2,384 |
+| Disable inlining | 1,169,991 | 171,241 | 12,944 | 2,288 |
 
 Counting all outputs independently is redundant after group cardinality
-is known. Stopping on the unique match saves 23.41% across this sample.
+is known. Stopping on the unique match saves 24.78% across this sample.
 The inlining control changes both program size and observed stack use.
 The alternative Script construction also passes the controls but requires
 a second hash. These data measure residual abstraction costs in this source.

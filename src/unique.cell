@@ -2,12 +2,14 @@
 // Independent implementation of utxostack/unique-cell, copyright 2024 CELL Studio.
 module unique_cell::unique_type;
 
-use cellscript::checked_bytes::present_type_args_equal;
+error IdError {
+    Encoding = 4,
+    InvalidId = 6,
+    ForbiddenInput = 7,
+    DuplicateOutput = 8,
+}
 
-pub const ENCODING: u64 = 4;
-pub const INVALID_ID: u64 = 6;
-pub const FORBIDDEN_INPUT: u64 = 7;
-pub const DUPLICATE_OUTPUT: u64 = 8;
+use cellscript::checked_bytes::present_type_args_equal;
 
 // The 44-byte packed CellInput followed by the absolute output index.
 struct IdPreimage has copy, drop, store, fixed, serializable, non_linear {
@@ -31,15 +33,15 @@ fn valid_id(index: u64) -> bool {
 
 pub action verify() -> u64 {
     let copies = ckb::cell_count(source::group_output(0));
-    if copies > 1 { return DUPLICATE_OUTPUT; }
-    if copies == 0 { return ENCODING; }
+    require copies <= 1 else IdError::DuplicateOutput;
+    require copies != 0 else IdError::Encoding;
     let identity = ckb::current_script_hash();
     // The group has exactly one output. Stop as soon as we find it.
     let mut i: u64 = 0;
     while !ckb::cell_has_type(source::output(i)) || ckb::cell_type_hash(source::output(i)) != identity {
         i += 1;
     }
-    if !valid_id(i) { return INVALID_ID; }
-    if ckb::cell_count(source::group_input(0)) != 0 { return FORBIDDEN_INPUT; }
+    require valid_id(i) else IdError::InvalidId;
+    require ckb::cell_count(source::group_input(0)) == 0 else IdError::ForbiddenInput;
     return 0;
 }

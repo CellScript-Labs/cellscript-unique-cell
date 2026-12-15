@@ -45,7 +45,12 @@ pub fn compile(src: &str, dir: &Utf8Path, diagnostics: CompilerDiagnostics) -> V
     assert!(!plan.is_empty());
     for item in plan {
         assert!(item.on_chain_checked);
-        assert_eq!(item.status, "ckb-runtime");
+        if item.category == "failure-abi" {
+            assert_eq!(item.status, "checked");
+            assert!(item.feature.starts_with("unique_cell::unique_type::IdError::"));
+        } else {
+            assert_eq!(item.status, "ckb-runtime");
+        }
         assert_eq!(item.codegen_coverage_status, "covered");
     }
     let [action] = program.metadata.actions.as_slice() else { panic!("expected one action") };

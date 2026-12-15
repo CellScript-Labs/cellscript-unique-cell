@@ -92,7 +92,7 @@ fn commit(net: &CkbDevnet, tx: &Value, label: &str) -> Result<Value> {
 const SECP: &str = "0x709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce08649";
 const HASHES: [&str; 2] = [
     "0x2c8c11c985da60b0a330c61a85507416d6382c130ba67f0c47ab071e00aec628",
-    "0x77c50b2381e8be9f0a6f9e4147354fb9aa46df191691e3f732de6f771ef9e46f",
+    "0x805ba905a56cd173a63489319aff6093cff13db2617999ed6fdc4e1bb0379121",
 ];
 const FUND: u64 = 1001 * SHANNONS;
 const RECORD: u64 = 200 * SHANNONS;

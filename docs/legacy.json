@@ -15,10 +15,10 @@
       "id": "reuse",
       "new_output": {
         "exit": 6,
-        "group_cycles": 16569,
-        "script_hash": "b550bf455d58547a7575c4ecbfc1b428a67354922a98dfae9ce862a146a3ad54",
+        "group_cycles": 14725,
+        "script_hash": "ec31b3142ff6a656af0f947042c30f9173407e4a9d9eea75ef0a5f42a91f486f",
         "stack_bytes": 2432,
-        "touched_bytes": 24576
+        "touched_bytes": 20480
       },
       "old_input": {
         "exit": 4,
@@ -27,17 +27,17 @@
         "stack_bytes": 2144,
         "touched_bytes": 573440
       },
-      "tx_sha256": "c883411f27e43cf6129f920de7ac4b32a17788fdf5cbd1752dc6750a1cd88f18",
+      "tx_sha256": "f2b7ef6c084d525be1a23e98e2db7bc50d53c087cdd8101ed302a44d7be4fb27",
       "whole_accepted": false
     },
     {
       "id": "recompute",
       "new_output": {
         "exit": 0,
-        "group_cycles": 19407,
-        "script_hash": "5dac20c61f4f140577322e82d09b0ded91f3184361ecc5cab76c36ab1ff9c9c6",
+        "group_cycles": 17563,
+        "script_hash": "2f96633471f73732f6fde05058df58f11c55006840c6d19b1ea6f867bb64c586",
         "stack_bytes": 2432,
-        "touched_bytes": 24576
+        "touched_bytes": 20480
       },
       "old_input": {
         "exit": 4,
@@ -46,7 +46,7 @@
         "stack_bytes": 2144,
         "touched_bytes": 573440
       },
-      "tx_sha256": "fa5a7a69c8faf3f794193433fdd1beb4c4a19a7e4431bdaf1191e2860bbdf304",
+      "tx_sha256": "4cb62a585c01044eae3e54c2f2faca65e3f5b5c6bfadbdd012aa6df911cdbdc1",
       "whole_accepted": false
     }
   ]

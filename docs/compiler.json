@@ -8,7 +8,7 @@
     "typed_semantics": "verified",
     "version": "0.33.0-alpha.2"
   },
-  "compiler": "3a591203b1dd66e632439035bbca6881fe8bfe58",
+  "compiler": "ff66ab053e07440c522b0b68929be8cb2570d69d",
   "covered_runtime_features": [
     "ckb-input-since",
     "ckb-script-ref-read",
@@ -28,7 +28,11 @@
     "cell-type-script-size:SourceView#$i",
     "cell-type-hash-read:SourceView#$i",
     "cell-type-script-byte:SourceView#$i",
-    "source-group-input:GroupInput#0"
+    "source-group-input:GroupInput#0",
+    "unique_cell::unique_type::IdError::DuplicateOutput",
+    "unique_cell::unique_type::IdError::Encoding",
+    "unique_cell::unique_type::IdError::InvalidId",
+    "unique_cell::unique_type::IdError::ForbiddenInput"
   ],
   "effects": {
     "context_reads": [
@@ -72,10 +76,10 @@
     "lifecycle_ops": [],
     "process_ops": []
   },
-  "elf_bytes": 12952,
-  "elf_sha256": "13c5f99dae990310426436e0cf9924e7f58ce1c6ff75e6b1f38277c4a0296e9a",
-  "proof_plan_sha256": "8408d1cb75f633e59213583fccbcc3ed4c2a74c952250cc36337e3990d37f541",
-  "proof_records": 19,
+  "elf_bytes": 12648,
+  "elf_sha256": "26083e32661267b44e8e25769a84e422ac581bf3b578e21244ba54d79afbdc73",
+  "proof_plan_sha256": "829a0af0d391167b1ebbd7f9703774505431347f569272e4303e7bd76eef12cf",
+  "proof_records": 23,
   "reference": {
     "elf_bytes": 29528,
     "elf_sha256": "c196688793c80c25dc4988b9e88678cbc1902c7acffb5b93a1899dd4a69965c3",
@@ -89,7 +93,7 @@
     }
   },
   "semantic_equivalence_claimed": false,
-  "source_sha256": "8c3f0909ca09a5aac475cf44e6724fbdd6eb20b08908e0627597ef403810d131",
+  "source_sha256": "59303d9a7427e19f2b9eccc23e233cf4494dad3e865dc83b3e3bba0402bb9641",
   "strict_issues": 0,
   "upstream": "beabe978910be29e89930e2ab75f43bd8daf47de"
 }

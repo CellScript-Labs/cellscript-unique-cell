@@ -16,7 +16,7 @@ fn replace_section(start: &str, end: &str, replacement: &str) -> String {
 fn optimization_controls() {
     let counted = replace_section(
         "    // The group has exactly one output.",
-        "    if !valid_id(i)",
+        "    require valid_id(i)",
         r#"    let count = ckb::cell_count(source::output(0));
     let mut i: u64 = 0;
     while i < count {
@@ -24,7 +24,7 @@ fn optimization_controls() {
         if ckb::cell_has_type(output) && ckb::cell_type_hash(output) == identity { break; }
         i += 1;
     }
-    if i == count { return ENCODING; }
+    require i != count else IdError::Encoding;
 "#,
     );
     let rebuilt = replace_section(

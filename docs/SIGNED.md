@@ -86,9 +86,9 @@ at [the research compiler](../research/admission/compiler.rev).
 
 | Trial | Creation | Wallet Lock | Data1 Type | Data2 Type | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Public | Original | 1,709,511 | 42,864 | — | 1,752,375 |
-| Public | CellScript | 1,714,498 | — | 20,000 | 1,734,498 |
-| Public | Mixed | 1,704,580 | 42,864 | 21,913 | 1,769,357 |
+| Public | Original | 1,703,187 | 42,864 | — | 1,746,051 |
+| Public | CellScript | 1,696,923 | — | 18,162 | 1,715,085 |
+| Public | Mixed | 1,723,302 | 42,864 | 18,899 | 1,785,065 |
 | Research | Original | 1,688,859 | 42,864 | — | 1,731,723 |
 | Research | CellScript | 1,712,766 | — | 20,046 | 1,732,812 |
 | Research | Mixed | 1,701,943 | 42,864 | 21,959 | 1,766,766 |
